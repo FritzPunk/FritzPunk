@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Inventory Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+/* ========================================
+   Restaurant Inventory Manager - Styles
+   Theme: Warm bistro with rich earthy tones
+   ======================================== */
+
+:root {
+    /* Primary Colors - Rich terracotta and warm wood tones */
+    --color-primary: #C4501C;
+    --color-primary-dark: #9A3D14;
+    --color-primary-light: #E8845A;
+    
+    /* Secondary Colors - Deep forest and olive */
+    --color-secondary: #2D4A3E;
+    --color-secondary-dark: #1E332B;
+    --color-secondary-light: #4A7A68;
+    
+    /* Neutrals - Warm cream and charcoal */
+    --color-bg-primary: #1C1917;
+    --color-bg-secondary: #292524;
+    --color-bg-tertiary: #3B3632;
+    --color-bg-card: #33302C;
+    
+    --color-cream: #F5F0E8;
+    --color-cream-dark: #E8E0D4;
+    --color-text-primary: #F5F0E8;
+    --color-text-secondary: #A8A29E;
+    --color-text-muted: #78716C;
+    
+    /* Accent Colors */
+    --color-success: #4ADE80;
+    --color-warning: #FBBF24;
+    --color-danger: #F87171;
+    --color-info: #60A5FA;
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 20px rgba(196, 80, 28, 0.3);
+    
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 400ms ease;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-text-primary);
+    background: var(--color-bg-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background Pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(196, 80, 28, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(45, 74, 62, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(196, 80, 28, 0.03) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* App Container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ========================================
+   Header
+   ======================================== */
+.main-header {
+    background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-tertiary) 100%);
+    border-bottom: 1px solid rgba(196, 80, 28, 0.2);
+    padding: var(--spacing-md) var(--spacing-xl);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.header-content {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.logo-icon {
+    font-size: 2rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.logo h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-cream);
+    letter-spacing: -0.5px;
+}
+
+.logo .accent {
+    color: var(--color-primary);
+}
+
+.header-stats {
+    display: flex;
+    gap: var(--spacing-xl);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary-light);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-text-secondary);
+}
+
+/* Language Toggle */
+.lang-toggle {
+    display: flex;
+    gap: 4px;
+    background: var(--color-bg-secondary);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lang-btn {
+    padding: 6px 12px;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.lang-btn:hover {
+    color: var(--color-text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.lang-btn.active {
+    background: var(--color-primary);
+    color: white;
+}
+
+/* ========================================
+   Main Content Layout
+   ======================================== */
+.main-content {
+    display: flex;
+    flex: 1;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+    padding: var(--spacing-lg);
+    gap: var(--spacing-lg);
+}
+
+/* ========================================
+   Sidebar
+   ======================================== */
+.sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    background: var(--color-bg-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: var(--spacing-lg);
+    height: fit-content;
+    position: sticky;
+    top: calc(80px + var(--spacing-lg));
+    box-shadow: var(--shadow-lg);
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-header h2 {
+    font-size: 1.25rem;
+    color: var(--color-cream);
+}
+
+.families-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-height: calc(100vh - 280px);
+    overflow-y: auto;
+}
+
+.families-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.families-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.families-list::-webkit-scrollbar-thumb {
+    background: var(--color-bg-tertiary);
+    border-radius: 3px;
+}
+
+.family-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: 1px solid transparent;
+}
+
+.family-item:hover {
+    background: rgba(196, 80, 28, 0.1);
+    border-color: rgba(196, 80, 28, 0.2);
+}
+
+.family-item.active {
+    background: linear-gradient(135deg, rgba(196, 80, 28, 0.2) 0%, rgba(196, 80, 28, 0.1) 100%);
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-glow);
+}
+
+.family-item .emoji {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.family-item .details {
+    flex: 1;
+    min-width: 0;
+}
+
+.family-item .name {
+    font-weight: 500;
+    color: var(--color-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.family-item .count {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.family-item.active .name {
+    color: var(--color-primary-light);
+}
+
+/* ========================================
+   Content Area
+   ======================================== */
+.content-area {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Welcome Screen */
+.welcome-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    background: var(--color-bg-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: var(--spacing-2xl);
+}
+
+.welcome-content {
+    text-align: center;
+    max-width: 400px;
+    animation: fadeInUp 0.6s ease;
+}
+
+.welcome-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: var(--spacing-lg);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.welcome-content h2 {
+    font-size: 1.75rem;
+    color: var(--color-cream);
+    margin-bottom: var(--spacing-md);
+}
+
+.welcome-content p {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-xl);
+    line-height: 1.7;
+}
+
+/* Family Detail View */
+.family-detail {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-lg);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { 
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-title {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.family-emoji {
+    font-size: 2.5rem;
+}
+
+.detail-title h2 {
+    font-size: 2rem;
+    color: var(--color-cream);
+}
+
+/* Search and Filter */
+.search-filter {
+    display: flex;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 250px;
+    position: relative;
+}
+
+.search-box svg {
+    position: absolute;
+    left: var(--spacing-md);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+}
+
+.search-box input {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) calc(var(--spacing-md) * 3);
+    background: var(--color-bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    font-size: 1rem;
+    transition: all var(--transition-fast);
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(196, 80, 28, 0.2);
+}
+
+.search-box input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.filter-btn {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: var(--color-bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.filter-btn:hover {
+    background: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+}
+
+.filter-btn.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+/* Items Table */
+.items-table-container {
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.items-table th,
+.items-table td {
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-align: left;
+}
+
+.items-table th {
+    background: var(--color-bg-secondary);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-text-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.items-table td {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--color-text-primary);
+}
+
+.items-table tbody tr {
+    transition: background var(--transition-fast);
+}
+
+.items-table tbody tr:hover {
+    background: rgba(196, 80, 28, 0.05);
+}
+
+.items-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.status-badge.in-stock {
+    background: rgba(74, 222, 128, 0.15);
+    color: var(--color-success);
+}
+
+.status-badge.low-stock {
+    background: rgba(251, 191, 36, 0.15);
+    color: var(--color-warning);
+}
+
+.status-badge.out-of-stock {
+    background: rgba(248, 113, 113, 0.15);
+    color: var(--color-danger);
+}
+
+.status-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Table Actions */
+.table-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+/* Empty State */
+.empty-items {
+    padding: var(--spacing-2xl);
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.5;
+}
+
+.empty-items p {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+    background: var(--color-bg-tertiary);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: var(--color-danger);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-danger:hover {
+    background: #EF4444;
+}
+
+.btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-icon:hover {
+    background: var(--color-primary-light);
+    transform: scale(1.05);
+}
+
+.btn-icon-small {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-icon-small:hover {
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-icon-small.danger:hover {
+    background: rgba(248, 113, 113, 0.1);
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+/* ========================================
+   Modal
+   ======================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: var(--spacing-lg);
+}
+
+.modal {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 500px;
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.3s ease;
+}
+
+.modal-small {
+    max-width: 400px;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.modal-header h3 {
+    font-size: 1.5rem;
+    color: var(--color-cream);
+}
+
+/* ========================================
+   Forms
+   ======================================== */
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: var(--spacing-md);
+    background: var(--color-bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all var(--transition-fast);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(196, 80, 28, 0.2);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Emoji Picker */
+.emoji-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.emoji-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+    background: var(--color-bg-secondary);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.emoji-btn:hover {
+    background: var(--color-bg-tertiary);
+    transform: scale(1.1);
+}
+
+.emoji-btn.selected {
+    border-color: var(--color-primary);
+    background: rgba(196, 80, 28, 0.2);
+}
+
+/* ========================================
+   Toast Notifications
+   ======================================== */
+.toast-container {
+    position: fixed;
+    bottom: var(--spacing-xl);
+    right: var(--spacing-xl);
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--color-bg-card);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--shadow-lg);
+    animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+    min-width: 280px;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+.toast.success {
+    border-left: 4px solid var(--color-success);
+}
+
+.toast.error {
+    border-left: 4px solid var(--color-danger);
+}
+
+.toast.warning {
+    border-left: 4px solid var(--color-warning);
+}
+
+.toast-icon {
+    font-size: 1.25rem;
+}
+
+.toast-message {
+    flex: 1;
+    color: var(--color-text-primary);
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+.hidden {
+    display: none !important;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+@media (max-width: 1024px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        position: static;
+    }
+    
+    .families-list {
+        max-height: 200px;
+    }
+    
+    .header-stats {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        padding: var(--spacing-md);
+    }
+    
+    .main-content {
+        padding: var(--spacing-md);
+    }
+    
+    .logo h1 {
+        font-size: 1.25rem;
+    }
+    
+    .detail-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+    }
+    
+    .search-filter {
+        flex-direction: column;
+    }
+    
+    .filter-buttons {
+        width: 100%;
+    }
+    
+    .filter-btn {
+        flex: 1;
+        text-align: center;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .items-table th,
+    .items-table td {
+        padding: var(--spacing-sm);
+        font-size: 0.9rem;
+    }
+    
+    .items-table th:nth-child(5),
+    .items-table td:nth-child(5),
+    .items-table th:nth-child(4),
+    .items-table td:nth-child(4) {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal {
+        padding: var(--spacing-lg);
+    }
+    
+    .detail-title h2 {
+        font-size: 1.5rem;
+    }
+    
+    .family-emoji {
+        font-size: 2rem;
+    }
+}
+</style></head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🍽️</span>
+                    <h1>Inventory<span class="accent">Manager</span></h1>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="totalFamilies">0</span>
+                        <span class="stat-label" data-i18n="families">Families</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="totalItems">0</span>
+                        <span class="stat-label" data-i18n="items">Items</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="lowStockCount">0</span>
+                        <span class="stat-label" data-i18n="lowStock">Low Stock</span>
+                    </div>
+                </div>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="es">ES</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar - Families List -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2 data-i18n="families">Families</h2>
+                    <button class="btn-icon" id="addFamilyBtn" data-i18n-title="addFamily" title="Add Family">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="families-list" id="familiesList">
+                    <!-- Families will be rendered here -->
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <section class="content-area">
+                <!-- Welcome Screen (shown when no family selected) -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-content">
+                        <span class="welcome-icon">📦</span>
+                        <h2 data-i18n="welcomeTitle">Welcome to Restaurant Inventory</h2>
+                        <p data-i18n="welcomeText">Select a family from the sidebar or create a new one to get started managing your inventory.</p>
+                        <button class="btn-primary" id="welcomeAddFamily">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            <span data-i18n="createFirstFamily">Create Your First Family</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Family Detail View -->
+                <div class="family-detail hidden" id="familyDetail">
+                    <div class="detail-header">
+                        <div class="detail-title">
+                            <span class="family-emoji" id="familyEmoji">🥬</span>
+                            <h2 id="familyName">Produce</h2>
+                            <button class="btn-icon-small" id="editFamilyBtn" title="Edit Family">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                            </button>
+                            <button class="btn-icon-small danger" id="deleteFamilyBtn" title="Delete Family">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <button class="btn-primary" id="addItemBtn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            <span data-i18n="addItem">Add Item</span>
+                        </button>
+                    </div>
+
+                    <!-- Search and Filter -->
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="searchItems" data-i18n-placeholder="searchItems" placeholder="Search items...">
+                        </div>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all" data-i18n="all">All</button>
+                            <button class="filter-btn" data-filter="low" data-i18n="lowStock">Low Stock</button>
+                            <button class="filter-btn" data-filter="out" data-i18n="outOfStock">Out of Stock</button>
+                        </div>
+                    </div>
+
+                    <!-- Items Table -->
+                    <div class="items-table-container">
+                        <table class="items-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="itemName">Item Name</th>
+                                    <th data-i18n="quantity">Quantity</th>
+                                    <th data-i18n="unit">Unit</th>
+                                    <th data-i18n="minStock">Min Stock</th>
+                                    <th data-i18n="cost">Cost</th>
+                                    <th data-i18n="status">Status</th>
+                                    <th data-i18n="actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="itemsTableBody">
+                                <!-- Items will be rendered here -->
+                            </tbody>
+                        </table>
+                        <div class="empty-items hidden" id="emptyItems">
+                            <span class="empty-icon">📋</span>
+                            <p data-i18n="noItems">No items in this family yet</p>
+                            <button class="btn-secondary" id="emptyAddItem" data-i18n="addFirstItem">Add your first item</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay hidden" id="modalOverlay">
+        <!-- Add/Edit Family Modal -->
+        <div class="modal hidden" id="familyModal">
+            <div class="modal-header">
+                <h3 id="familyModalTitle" data-i18n="addFamily">Add Family</h3>
+                <button class="btn-icon-small" id="closeFamilyModal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="familyForm">
+                <div class="form-group">
+                    <label for="familyNameInput" data-i18n="familyName">Family Name</label>
+                    <input type="text" id="familyNameInput" data-i18n-placeholder="familyNamePlaceholder" placeholder="e.g., Produce, Dairy, Meats" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="selectIcon">Select an Icon</label>
+                    <div class="emoji-picker" id="emojiPicker">
+                        <button type="button" class="emoji-btn" data-emoji="🥬">🥬</button>
+                        <button type="button" class="emoji-btn" data-emoji="🥩">🥩</button>
+                        <button type="button" class="emoji-btn" data-emoji="🧀">🧀</button>
+                        <button type="button" class="emoji-btn" data-emoji="🍞">🍞</button>
+                        <button type="button" class="emoji-btn" data-emoji="🥛">🥛</button>
+                        <button type="button" class="emoji-btn" data-emoji="🍷">🍷</button>
+                        <button type="button" class="emoji-btn" data-emoji="🧊">🧊</button>
+                        <button type="button" class="emoji-btn" data-emoji="🥫">🥫</button>
+                        <button type="button" class="emoji-btn" data-emoji="🧂">🧂</button>
+                        <button type="button" class="emoji-btn" data-emoji="🫒">🫒</button>
+                        <button type="button" class="emoji-btn" data-emoji="🍝">🍝</button>
+                        <button type="button" class="emoji-btn" data-emoji="🌶️">🌶️</button>
+                        <button type="button" class="emoji-btn" data-emoji="🧈">🧈</button>
+                        <button type="button" class="emoji-btn" data-emoji="🍳">🍳</button>
+                        <button type="button" class="emoji-btn" data-emoji="🦐">🦐</button>
+                        <button type="button" class="emoji-btn" data-emoji="🍰">🍰</button>
+                        <button type="button" class="emoji-btn" data-emoji="☕">☕</button>
+                        <button type="button" class="emoji-btn" data-emoji="🧴">🧴</button>
+                        <button type="button" class="emoji-btn" data-emoji="🧹">🧹</button>
+                        <button type="button" class="emoji-btn" data-emoji="📦">📦</button>
+                    </div>
+                    <input type="hidden" id="selectedEmoji" value="🥬">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelFamilyBtn" data-i18n="cancel">Cancel</button>
+                    <button type="submit" class="btn-primary" data-i18n="saveFamily">Save Family</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Add/Edit Item Modal -->
+        <div class="modal hidden" id="itemModal">
+            <div class="modal-header">
+                <h3 id="itemModalTitle" data-i18n="addItem">Add Item</h3>
+                <button class="btn-icon-small" id="closeItemModal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="itemForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemNameInput" data-i18n="itemName">Item Name</label>
+                        <input type="text" id="itemNameInput" data-i18n-placeholder="itemNamePlaceholder" placeholder="e.g., Tomatoes" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemQuantity" data-i18n="quantity">Quantity</label>
+                        <input type="number" id="itemQuantity" placeholder="0" min="0" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemUnit" data-i18n="unit">Unit</label>
+                        <select id="itemUnit" required>
+                            <option value="" data-i18n="selectUnit">Select unit</option>
+                            <option value="kg" data-i18n="unitKg">Kilograms (kg)</option>
+                            <option value="g" data-i18n="unitG">Grams (g)</option>
+                            <option value="lb" data-i18n="unitLb">Pounds (lb)</option>
+                            <option value="oz" data-i18n="unitOz">Ounces (oz)</option>
+                            <option value="L" data-i18n="unitL">Liters (L)</option>
+                            <option value="mL" data-i18n="unitMl">Milliliters (mL)</option>
+                            <option value="gal" data-i18n="unitGal">Gallons (gal)</option>
+                            <option value="units" data-i18n="unitUnits">Units</option>
+                            <option value="boxes" data-i18n="unitBoxes">Boxes</option>
+                            <option value="cases" data-i18n="unitCases">Cases</option>
+                            <option value="bags" data-i18n="unitBags">Bags</option>
+                            <option value="bottles" data-i18n="unitBottles">Bottles</option>
+                            <option value="cans" data-i18n="unitCans">Cans</option>
+                            <option value="jars" data-i18n="unitJars">Jars</option>
+                            <option value="dozen" data-i18n="unitDozen">Dozen</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemMinStock" data-i18n="minStock">Minimum Stock</label>
+                        <input type="number" id="itemMinStock" placeholder="0" min="0" step="0.01">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemCost" data-i18n="costPerUnit">Cost per Unit ($)</label>
+                        <input type="number" id="itemCost" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="itemSupplier" data-i18n="supplierOptional">Supplier (Optional)</label>
+                        <input type="text" id="itemSupplier" data-i18n-placeholder="supplierPlaceholder" placeholder="e.g., Local Farm">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="itemNotes" data-i18n="notesOptional">Notes (Optional)</label>
+                    <textarea id="itemNotes" data-i18n-placeholder="notesPlaceholder" placeholder="Any additional notes..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelItemBtn" data-i18n="cancel">Cancel</button>
+                    <button type="submit" class="btn-primary" data-i18n="saveItem">Save Item</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Confirm Delete Modal -->
+        <div class="modal modal-small hidden" id="confirmModal">
+            <div class="modal-header">
+                <h3 data-i18n="confirmDelete">Confirm Delete</h3>
+                <button class="btn-icon-small" id="closeConfirmModal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <p id="confirmMessage" data-i18n="confirmDeleteItem">Are you sure you want to delete this item?</p>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" id="cancelConfirmBtn" data-i18n="cancel">Cancel</button>
+                <button type="button" class="btn-danger" id="confirmDeleteBtn" data-i18n="delete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+</body>
+<script>
+/**
+ * Restaurant Inventory Manager
+ * A comprehensive inventory management system organized by families/categories
+ */
+
+// ========================================
+// Translations
+// ========================================
+const translations = {
+    en: {
+        // Header
+        families: "Families",
+        items: "Items",
+        lowStock: "Low Stock",
+        
+        // Welcome
+        welcomeTitle: "Welcome to Restaurant Inventory",
+        welcomeText: "Select a family from the sidebar or create a new one to get started managing your inventory.",
+        createFirstFamily: "Create Your First Family",
+        
+        // Actions
+        addFamily: "Add Family",
+        editFamily: "Edit Family",
+        addItem: "Add Item",
+        editItem: "Edit Item",
+        saveFamily: "Save Family",
+        saveItem: "Save Item",
+        cancel: "Cancel",
+        delete: "Delete",
+        
+        // Table
+        itemName: "Item Name",
+        quantity: "Quantity",
+        unit: "Unit",
+        minStock: "Min Stock",
+        cost: "Cost",
+        status: "Status",
+        actions: "Actions",
+        
+        // Filters
+        all: "All",
+        outOfStock: "Out of Stock",
+        searchItems: "Search items...",
+        
+        // Empty state
+        noItems: "No items in this family yet",
+        addFirstItem: "Add your first item",
+        
+        // Form labels
+        familyName: "Family Name",
+        familyNamePlaceholder: "e.g., Produce, Dairy, Meats",
+        selectIcon: "Select an Icon",
+        itemNamePlaceholder: "e.g., Tomatoes",
+        costPerUnit: "Cost per Unit ($)",
+        supplierOptional: "Supplier (Optional)",
+        supplierPlaceholder: "e.g., Local Farm",
+        notesOptional: "Notes (Optional)",
+        notesPlaceholder: "Any additional notes...",
+        selectUnit: "Select unit",
+        
+        // Units
+        unitKg: "Kilograms (kg)",
+        unitG: "Grams (g)",
+        unitLb: "Pounds (lb)",
+        unitOz: "Ounces (oz)",
+        unitL: "Liters (L)",
+        unitMl: "Milliliters (mL)",
+        unitGal: "Gallons (gal)",
+        unitUnits: "Units",
+        unitBoxes: "Boxes",
+        unitCases: "Cases",
+        unitBags: "Bags",
+        unitBottles: "Bottles",
+        unitCans: "Cans",
+        unitJars: "Jars",
+        unitDozen: "Dozen",
+        
+        // Status
+        inStock: "In Stock",
+        lowStockStatus: "Low Stock",
+        outOfStockStatus: "Out of Stock",
+        
+        // Confirm
+        confirmDelete: "Confirm Delete",
+        confirmDeleteItem: "Are you sure you want to delete this item?",
+        confirmDeleteFamily: "Are you sure you want to delete \"{name}\" and all its items? This action cannot be undone.",
+        
+        // Toast messages
+        familyCreated: "Family created successfully",
+        familyUpdated: "Family updated successfully",
+        familyDeleted: "Family deleted successfully",
+        itemAdded: "Item added successfully",
+        itemUpdated: "Item updated successfully",
+        itemDeleted: "Item deleted successfully",
+        fillRequired: "Please fill in all required fields",
+        enterFamilyName: "Please enter a family name",
+        
+        // Misc
+        item: "item",
+        itemsCount: "items"
+    },
+    es: {
+        // Header
+        families: "Familias",
+        items: "Artículos",
+        lowStock: "Stock Bajo",
+        
+        // Welcome
+        welcomeTitle: "Bienvenido al Inventario del Restaurante",
+        welcomeText: "Selecciona una familia de la barra lateral o crea una nueva para comenzar a gestionar tu inventario.",
+        createFirstFamily: "Crear Tu Primera Familia",
+        
+        // Actions
+        addFamily: "Agregar Familia",
+        editFamily: "Editar Familia",
+        addItem: "Agregar Artículo",
+        editItem: "Editar Artículo",
+        saveFamily: "Guardar Familia",
+        saveItem: "Guardar Artículo",
+        cancel: "Cancelar",
+        delete: "Eliminar",
+        
+        // Table
+        itemName: "Nombre del Artículo",
+        quantity: "Cantidad",
+        unit: "Unidad",
+        minStock: "Stock Mínimo",
+        cost: "Costo",
+        status: "Estado",
+        actions: "Acciones",
+        
+        // Filters
+        all: "Todos",
+        outOfStock: "Sin Stock",
+        searchItems: "Buscar artículos...",
+        
+        // Empty state
+        noItems: "No hay artículos en esta familia todavía",
+        addFirstItem: "Agregar tu primer artículo",
+        
+        // Form labels
+        familyName: "Nombre de Familia",
+        familyNamePlaceholder: "ej., Verduras, Lácteos, Carnes",
+        selectIcon: "Seleccionar un Ícono",
+        itemNamePlaceholder: "ej., Tomates",
+        costPerUnit: "Costo por Unidad ($)",
+        supplierOptional: "Proveedor (Opcional)",
+        supplierPlaceholder: "ej., Granja Local",
+        notesOptional: "Notas (Opcional)",
+        notesPlaceholder: "Cualquier nota adicional...",
+        selectUnit: "Seleccionar unidad",
+        
+        // Units
+        unitKg: "Kilogramos (kg)",
+        unitG: "Gramos (g)",
+        unitLb: "Libras (lb)",
+        unitOz: "Onzas (oz)",
+        unitL: "Litros (L)",
+        unitMl: "Mililitros (mL)",
+        unitGal: "Galones (gal)",
+        unitUnits: "Unidades",
+        unitBoxes: "Cajas",
+        unitCases: "Estuches",
+        unitBags: "Bolsas",
+        unitBottles: "Botellas",
+        unitCans: "Latas",
+        unitJars: "Frascos",
+        unitDozen: "Docena",
+        
+        // Status
+        inStock: "En Stock",
+        lowStockStatus: "Stock Bajo",
+        outOfStockStatus: "Sin Stock",
+        
+        // Confirm
+        confirmDelete: "Confirmar Eliminación",
+        confirmDeleteItem: "¿Estás seguro de que deseas eliminar este artículo?",
+        confirmDeleteFamily: "¿Estás seguro de que deseas eliminar \"{name}\" y todos sus artículos? Esta acción no se puede deshacer.",
+        
+        // Toast messages
+        familyCreated: "Familia creada exitosamente",
+        familyUpdated: "Familia actualizada exitosamente",
+        familyDeleted: "Familia eliminada exitosamente",
+        itemAdded: "Artículo agregado exitosamente",
+        itemUpdated: "Artículo actualizado exitosamente",
+        itemDeleted: "Artículo eliminado exitosamente",
+        fillRequired: "Por favor complete todos los campos requeridos",
+        enterFamilyName: "Por favor ingrese un nombre de familia",
+        
+        // Misc
+        item: "artículo",
+        itemsCount: "artículos"
+    }
+};
+
+// ========================================
+// Data Store
+// ========================================
+const STORAGE_KEY = 'restaurant_inventory_data';
+const LANG_KEY = 'restaurant_inventory_lang';
+
+let state = {
+    families: [],
+    selectedFamilyId: null,
+    editingFamilyId: null,
+    editingItemId: null,
+    currentFilter: 'all',
+    searchQuery: '',
+    currentLang: 'en'
+};
+
+// ========================================
+// Utility Functions
+// ========================================
+function generateId() {
+    return Date.now().toString(36) + Math.random().toString(36).substr(2);
+}
+
+function t(key, replacements = {}) {
+    let text = translations[state.currentLang][key] || translations['en'][key] || key;
+    Object.keys(replacements).forEach(k => {
+        text = text.replace(`{${k}}`, replacements[k]);
+    });
+    return text;
+}
+
+function applyTranslations() {
+    // Update all elements with data-i18n attribute
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+    });
+    
+    // Update placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        el.placeholder = t(key);
+    });
+    
+    // Update titles
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        el.title = t(key);
+    });
+    
+    // Update language buttons
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === state.currentLang);
+    });
+}
+
+function setLanguage(lang) {
+    state.currentLang = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    applyTranslations();
+    
+    // Re-render dynamic content
+    renderFamiliesList();
+    renderFamilyDetail();
+}
+
+function saveToStorage() {
+    const dataToSave = {
+        families: state.families,
+        selectedFamilyId: state.selectedFamilyId
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+}
+
+function loadFromStorage() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+        const data = JSON.parse(saved);
+        state.families = data.families || [];
+        state.selectedFamilyId = data.selectedFamilyId || null;
+    }
+    
+    // Load language preference
+    const savedLang = localStorage.getItem(LANG_KEY);
+    if (savedLang && translations[savedLang]) {
+        state.currentLang = savedLang;
+    }
+}
+
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    
+    const icons = {
+        success: '✓',
+        error: '✕',
+        warning: '⚠'
+    };
+    
+    toast.innerHTML = `
+        <span class="toast-icon">${icons[type]}</span>
+        <span class="toast-message">${message}</span>
+    `;
+    
+    container.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
+}
+
+function formatCurrency(value) {
+    return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD'
+    }).format(value || 0);
+}
+
+// ========================================
+// DOM Elements
+// ========================================
+const elements = {
+    // Header Stats
+    totalFamilies: document.getElementById('totalFamilies'),
+    totalItems: document.getElementById('totalItems'),
+    lowStockCount: document.getElementById('lowStockCount'),
+    
+    // Sidebar
+    familiesList: document.getElementById('familiesList'),
+    addFamilyBtn: document.getElementById('addFamilyBtn'),
+    
+    // Content Area
+    welcomeScreen: document.getElementById('welcomeScreen'),
+    welcomeAddFamily: document.getElementById('welcomeAddFamily'),
+    familyDetail: document.getElementById('familyDetail'),
+    familyEmoji: document.getElementById('familyEmoji'),
+    familyName: document.getElementById('familyName'),
+    editFamilyBtn: document.getElementById('editFamilyBtn'),
+    deleteFamilyBtn: document.getElementById('deleteFamilyBtn'),
+    addItemBtn: document.getElementById('addItemBtn'),
+    searchItems: document.getElementById('searchItems'),
+    itemsTableBody: document.getElementById('itemsTableBody'),
+    emptyItems: document.getElementById('emptyItems'),
+    emptyAddItem: document.getElementById('emptyAddItem'),
+    
+    // Modal Overlay
+    modalOverlay: document.getElementById('modalOverlay'),
+    
+    // Family Modal
+    familyModal: document.getElementById('familyModal'),
+    familyModalTitle: document.getElementById('familyModalTitle'),
+    familyForm: document.getElementById('familyForm'),
+    familyNameInput: document.getElementById('familyNameInput'),
+    emojiPicker: document.getElementById('emojiPicker'),
+    selectedEmoji: document.getElementById('selectedEmoji'),
+    closeFamilyModal: document.getElementById('closeFamilyModal'),
+    cancelFamilyBtn: document.getElementById('cancelFamilyBtn'),
+    
+    // Item Modal
+    itemModal: document.getElementById('itemModal'),
+    itemModalTitle: document.getElementById('itemModalTitle'),
+    itemForm: document.getElementById('itemForm'),
+    itemNameInput: document.getElementById('itemNameInput'),
+    itemQuantity: document.getElementById('itemQuantity'),
+    itemUnit: document.getElementById('itemUnit'),
+    itemMinStock: document.getElementById('itemMinStock'),
+    itemCost: document.getElementById('itemCost'),
+    itemSupplier: document.getElementById('itemSupplier'),
+    itemNotes: document.getElementById('itemNotes'),
+    closeItemModal: document.getElementById('closeItemModal'),
+    cancelItemBtn: document.getElementById('cancelItemBtn'),
+    
+    // Confirm Modal
+    confirmModal: document.getElementById('confirmModal'),
+    confirmMessage: document.getElementById('confirmMessage'),
+    closeConfirmModal: document.getElementById('closeConfirmModal'),
+    cancelConfirmBtn: document.getElementById('cancelConfirmBtn'),
+    confirmDeleteBtn: document.getElementById('confirmDeleteBtn')
+};
+
+// ========================================
+// Render Functions
+// ========================================
+function updateStats() {
+    const totalFamilies = state.families.length;
+    const totalItems = state.families.reduce((sum, f) => sum + f.items.length, 0);
+    const lowStockCount = state.families.reduce((sum, f) => {
+        return sum + f.items.filter(item => {
+            if (item.minStock > 0) {
+                return item.quantity <= item.minStock;
+            }
+            return item.quantity === 0;
+        }).length;
+    }, 0);
+    
+    elements.totalFamilies.textContent = totalFamilies;
+    elements.totalItems.textContent = totalItems;
+    elements.lowStockCount.textContent = lowStockCount;
+}
+
+function renderFamiliesList() {
+    elements.familiesList.innerHTML = state.families.map(family => {
+        const isActive = family.id === state.selectedFamilyId;
+        const itemCount = family.items.length;
+        const itemWord = itemCount !== 1 ? t('itemsCount') : t('item');
+        
+        return `
+            <div class="family-item ${isActive ? 'active' : ''}" data-id="${family.id}">
+                <span class="emoji">${family.emoji}</span>
+                <div class="details">
+                    <div class="name">${family.name}</div>
+                    <div class="count">${itemCount} ${itemWord}</div>
+                </div>
+            </div>
+        `;
+    }).join('');
+    
+    // Add click handlers
+    elements.familiesList.querySelectorAll('.family-item').forEach(item => {
+        item.addEventListener('click', () => {
+            selectFamily(item.dataset.id);
+        });
+    });
+}
+
+function renderFamilyDetail() {
+    const family = state.families.find(f => f.id === state.selectedFamilyId);
+    
+    if (!family) {
+        elements.welcomeScreen.classList.remove('hidden');
+        elements.familyDetail.classList.add('hidden');
+        return;
+    }
+    
+    elements.welcomeScreen.classList.add('hidden');
+    elements.familyDetail.classList.remove('hidden');
+    
+    elements.familyEmoji.textContent = family.emoji;
+    elements.familyName.textContent = family.name;
+    
+    renderItemsTable(family);
+}
+
+function renderItemsTable(family) {
+    let items = [...family.items];
+    
+    // Apply search filter
+    if (state.searchQuery) {
+        const query = state.searchQuery.toLowerCase();
+        items = items.filter(item => 
+            item.name.toLowerCase().includes(query) ||
+            (item.supplier && item.supplier.toLowerCase().includes(query)) ||
+            (item.notes && item.notes.toLowerCase().includes(query))
+        );
+    }
+    
+    // Apply status filter
+    if (state.currentFilter === 'low') {
+        items = items.filter(item => {
+            if (item.minStock > 0) {
+                return item.quantity > 0 && item.quantity <= item.minStock;
+            }
+            return false;
+        });
+    } else if (state.currentFilter === 'out') {
+        items = items.filter(item => item.quantity === 0);
+    }
+    
+    // Show/hide empty state
+    const tableContainer = document.querySelector('.items-table-container');
+    if (items.length === 0 && family.items.length === 0) {
+        tableContainer.classList.add('hidden');
+        elements.emptyItems.classList.remove('hidden');
+    } else {
+        tableContainer.classList.remove('hidden');
+        elements.emptyItems.classList.add('hidden');
+    }
+    
+    elements.itemsTableBody.innerHTML = items.map(item => {
+        const status = getItemStatus(item);
+        
+        return `
+            <tr data-id="${item.id}">
+                <td><strong>${item.name}</strong></td>
+                <td>${item.quantity}</td>
+                <td>${item.unit}</td>
+                <td>${item.minStock || '-'}</td>
+                <td>${item.cost ? formatCurrency(item.cost) : '-'}</td>
+                <td><span class="status-badge ${status.class}">${status.label}</span></td>
+                <td>
+                    <div class="table-actions">
+                        <button class="btn-icon-small edit-item-btn" title="Edit Item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                            </svg>
+                        </button>
+                        <button class="btn-icon-small danger delete-item-btn" title="Delete Item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }).join('');
+    
+    // Add event listeners to action buttons
+    elements.itemsTableBody.querySelectorAll('.edit-item-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const row = e.target.closest('tr');
+            openEditItemModal(row.dataset.id);
+        });
+    });
+    
+    elements.itemsTableBody.querySelectorAll('.delete-item-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const row = e.target.closest('tr');
+            confirmDeleteItem(row.dataset.id);
+        });
+    });
+}
+
+function getItemStatus(item) {
+    if (item.quantity === 0) {
+        return { class: 'out-of-stock', label: t('outOfStockStatus') };
+    }
+    if (item.minStock && item.quantity <= item.minStock) {
+        return { class: 'low-stock', label: t('lowStockStatus') };
+    }
+    return { class: 'in-stock', label: t('inStock') };
+}
+
+// ========================================
+// Family Operations
+// ========================================
+function selectFamily(id) {
+    state.selectedFamilyId = id;
+    state.searchQuery = '';
+    state.currentFilter = 'all';
+    elements.searchItems.value = '';
+    
+    // Update filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === 'all');
+    });
+    
+    renderFamiliesList();
+    renderFamilyDetail();
+    saveToStorage();
+}
+
+function openAddFamilyModal() {
+    state.editingFamilyId = null;
+    elements.familyModalTitle.textContent = t('addFamily');
+    elements.familyForm.reset();
+    elements.selectedEmoji.value = '🥬';
+    
+    // Reset emoji picker
+    elements.emojiPicker.querySelectorAll('.emoji-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.emoji === '🥬');
+    });
+    
+    showModal('familyModal');
+}
+
+function openEditFamilyModal() {
+    const family = state.families.find(f => f.id === state.selectedFamilyId);
+    if (!family) return;
+    
+    state.editingFamilyId = family.id;
+    elements.familyModalTitle.textContent = t('editFamily');
+    elements.familyNameInput.value = family.name;
+    elements.selectedEmoji.value = family.emoji;
+    
+    // Set selected emoji
+    elements.emojiPicker.querySelectorAll('.emoji-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.emoji === family.emoji);
+    });
+    
+    showModal('familyModal');
+}
+
+function saveFamily(e) {
+    e.preventDefault();
+    
+    const name = elements.familyNameInput.value.trim();
+    const emoji = elements.selectedEmoji.value;
+    
+    if (!name) {
+        showToast(t('enterFamilyName'), 'error');
+        return;
+    }
+    
+    if (state.editingFamilyId) {
+        // Update existing family
+        const family = state.families.find(f => f.id === state.editingFamilyId);
+        if (family) {
+            family.name = name;
+            family.emoji = emoji;
+            showToast(t('familyUpdated'));
+        }
+    } else {
+        // Create new family
+        const newFamily = {
+            id: generateId(),
+            name,
+            emoji,
+            items: [],
+            createdAt: new Date().toISOString()
+        };
+        state.families.push(newFamily);
+        state.selectedFamilyId = newFamily.id;
+        showToast(t('familyCreated'));
+    }
+    
+    hideModal();
+    saveToStorage();
+    renderFamiliesList();
+    renderFamilyDetail();
+    updateStats();
+}
+
+function confirmDeleteFamily() {
+    const family = state.families.find(f => f.id === state.selectedFamilyId);
+    if (!family) return;
+    
+    elements.confirmMessage.textContent = t('confirmDeleteFamily', { name: family.name });
+    
+    elements.confirmDeleteBtn.onclick = () => {
+        deleteFamily(family.id);
+        hideModal();
+    };
+    
+    showModal('confirmModal');
+}
+
+function deleteFamily(id) {
+    state.families = state.families.filter(f => f.id !== id);
+    
+    if (state.selectedFamilyId === id) {
+        state.selectedFamilyId = state.families.length > 0 ? state.families[0].id : null;
+    }
+    
+    saveToStorage();
+    renderFamiliesList();
+    renderFamilyDetail();
+    updateStats();
+    showToast(t('familyDeleted'));
+}
+
+// ========================================
+// Item Operations
+// ========================================
+function openAddItemModal() {
+    state.editingItemId = null;
+    elements.itemModalTitle.textContent = t('addItem');
+    elements.itemForm.reset();
+    showModal('itemModal');
+}
+
+function openEditItemModal(itemId) {
+    const family = state.families.find(f => f.id === state.selectedFamilyId);
+    if (!family) return;
+    
+    const item = family.items.find(i => i.id === itemId);
+    if (!item) return;
+    
+    state.editingItemId = itemId;
+    elements.itemModalTitle.textContent = t('editItem');
+    
+    elements.itemNameInput.value = item.name;
+    elements.itemQuantity.value = item.quantity;
+    elements.itemUnit.value = item.unit;
+    elements.itemMinStock.value = item.minStock || '';
+    elements.itemCost.value = item.cost || '';
+    elements.itemSupplier.value = item.supplier || '';
+    elements.itemNotes.value = item.notes || '';
+    
+    showModal('itemModal');
+}
+
+function saveItem(e) {
+    e.preventDefault();
+    
+    const family = state.families.find(f => f.id === state.selectedFamilyId);
+    if (!family) return;
+    
+    const itemData = {
+        name: elements.itemNameInput.value.trim(),
+        quantity: parseFloat(elements.itemQuantity.value) || 0,
+        unit: elements.itemUnit.value,
+        minStock: parseFloat(elements.itemMinStock.value) || 0,
+        cost: parseFloat(elements.itemCost.value) || 0,
+        supplier: elements.itemSupplier.value.trim(),
+        notes: elements.itemNotes.value.trim()
+    };
+    
+    if (!itemData.name || !itemData.unit) {
+        showToast(t('fillRequired'), 'error');
+        return;
+    }
+    
+    if (state.editingItemId) {
+        // Update existing item
+        const itemIndex = family.items.findIndex(i => i.id === state.editingItemId);
+        if (itemIndex !== -1) {
+            family.items[itemIndex] = {
+                ...family.items[itemIndex],
+                ...itemData,
+                updatedAt: new Date().toISOString()
+            };
+            showToast(t('itemUpdated'));
+        }
+    } else {
+        // Create new item
+        family.items.push({
+            id: generateId(),
+            ...itemData,
+            createdAt: new Date().toISOString()
+        });
+        showToast(t('itemAdded'));
+    }
+    
+    hideModal();
+    saveToStorage();
+    renderFamiliesList();
+    renderFamilyDetail();
+    updateStats();
+}
+
+function confirmDeleteItem(itemId) {
+    const family = state.families.find(f => f.id === state.selectedFamilyId);
+    if (!family) return;
+    
+    const item = family.items.find(i => i.id === itemId);
+    if (!item) return;
+    
+    elements.confirmMessage.textContent = t('confirmDeleteItem');
+    
+    elements.confirmDeleteBtn.onclick = () => {
+        deleteItem(itemId);
+        hideModal();
+    };
+    
+    showModal('confirmModal');
+}
+
+function deleteItem(itemId) {
+    const family = state.families.find(f => f.id === state.selectedFamilyId);
+    if (!family) return;
+    
+    family.items = family.items.filter(i => i.id !== itemId);
+    
+    saveToStorage();
+    renderFamiliesList();
+    renderFamilyDetail();
+    updateStats();
+    showToast(t('itemDeleted'));
+}
+
+// ========================================
+// Modal Functions
+// ========================================
+function showModal(modalId) {
+    elements.modalOverlay.classList.remove('hidden');
+    
+    // Hide all modals first
+    elements.familyModal.classList.add('hidden');
+    elements.itemModal.classList.add('hidden');
+    elements.confirmModal.classList.add('hidden');
+    
+    // Show the requested modal
+    document.getElementById(modalId).classList.remove('hidden');
+    
+    // Focus first input if exists
+    const firstInput = document.getElementById(modalId).querySelector('input:not([type="hidden"])');
+    if (firstInput) {
+        setTimeout(() => firstInput.focus(), 100);
+    }
+}
+
+function hideModal() {
+    elements.modalOverlay.classList.add('hidden');
+    elements.familyModal.classList.add('hidden');
+    elements.itemModal.classList.add('hidden');
+    elements.confirmModal.classList.add('hidden');
+}
+
+// ========================================
+// Event Listeners
+// ========================================
+function initEventListeners() {
+    // Language toggle
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            setLanguage(btn.dataset.lang);
+        });
+    });
+    
+    // Add Family buttons
+    elements.addFamilyBtn.addEventListener('click', openAddFamilyModal);
+    elements.welcomeAddFamily.addEventListener('click', openAddFamilyModal);
+    
+    // Family Modal
+    elements.closeFamilyModal.addEventListener('click', hideModal);
+    elements.cancelFamilyBtn.addEventListener('click', hideModal);
+    elements.familyForm.addEventListener('submit', saveFamily);
+    
+    // Emoji Picker
+    elements.emojiPicker.querySelectorAll('.emoji-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            elements.emojiPicker.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            elements.selectedEmoji.value = btn.dataset.emoji;
+        });
+    });
+    
+    // Family Actions
+    elements.editFamilyBtn.addEventListener('click', openEditFamilyModal);
+    elements.deleteFamilyBtn.addEventListener('click', confirmDeleteFamily);
+    
+    // Add Item buttons
+    elements.addItemBtn.addEventListener('click', openAddItemModal);
+    elements.emptyAddItem.addEventListener('click', openAddItemModal);
+    
+    // Item Modal
+    elements.closeItemModal.addEventListener('click', hideModal);
+    elements.cancelItemBtn.addEventListener('click', hideModal);
+    elements.itemForm.addEventListener('submit', saveItem);
+    
+    // Confirm Modal
+    elements.closeConfirmModal.addEventListener('click', hideModal);
+    elements.cancelConfirmBtn.addEventListener('click', hideModal);
+    
+    // Modal Overlay click to close
+    elements.modalOverlay.addEventListener('click', (e) => {
+        if (e.target === elements.modalOverlay) {
+            hideModal();
+        }
+    });
+    
+    // Search
+    elements.searchItems.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        const family = state.families.find(f => f.id === state.selectedFamilyId);
+        if (family) {
+            renderItemsTable(family);
+        }
+    });
+    
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.currentFilter = btn.dataset.filter;
+            
+            const family = state.families.find(f => f.id === state.selectedFamilyId);
+            if (family) {
+                renderItemsTable(family);
+            }
+        });
+    });
+    
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            hideModal();
+        }
+    });
+}
+
+// ========================================
+// Initialize App
+// ========================================
+function init() {
+    loadFromStorage();
+    initEventListeners();
+    applyTranslations();
+    updateStats();
+    renderFamiliesList();
+    renderFamilyDetail();
+    
+    // If no families exist, show welcome screen
+    if (state.families.length === 0) {
+        elements.welcomeScreen.classList.remove('hidden');
+        elements.familyDetail.classList.add('hidden');
+    }
+}
+
+// Start the app when DOM is ready
+document.addEventListener('DOMContentLoaded', init);
+</script></body></html>
