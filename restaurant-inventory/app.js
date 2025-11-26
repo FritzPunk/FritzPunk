@@ -4,9 +4,200 @@
  */
 
 // ========================================
+// Translations
+// ========================================
+const translations = {
+    en: {
+        // Header
+        families: "Families",
+        items: "Items",
+        lowStock: "Low Stock",
+        
+        // Welcome
+        welcomeTitle: "Welcome to Restaurant Inventory",
+        welcomeText: "Select a family from the sidebar or create a new one to get started managing your inventory.",
+        createFirstFamily: "Create Your First Family",
+        
+        // Actions
+        addFamily: "Add Family",
+        editFamily: "Edit Family",
+        addItem: "Add Item",
+        editItem: "Edit Item",
+        saveFamily: "Save Family",
+        saveItem: "Save Item",
+        cancel: "Cancel",
+        delete: "Delete",
+        
+        // Table
+        itemName: "Item Name",
+        quantity: "Quantity",
+        unit: "Unit",
+        minStock: "Min Stock",
+        cost: "Cost",
+        status: "Status",
+        actions: "Actions",
+        
+        // Filters
+        all: "All",
+        outOfStock: "Out of Stock",
+        searchItems: "Search items...",
+        
+        // Empty state
+        noItems: "No items in this family yet",
+        addFirstItem: "Add your first item",
+        
+        // Form labels
+        familyName: "Family Name",
+        familyNamePlaceholder: "e.g., Produce, Dairy, Meats",
+        selectIcon: "Select an Icon",
+        itemNamePlaceholder: "e.g., Tomatoes",
+        costPerUnit: "Cost per Unit ($)",
+        supplierOptional: "Supplier (Optional)",
+        supplierPlaceholder: "e.g., Local Farm",
+        notesOptional: "Notes (Optional)",
+        notesPlaceholder: "Any additional notes...",
+        selectUnit: "Select unit",
+        
+        // Units
+        unitKg: "Kilograms (kg)",
+        unitG: "Grams (g)",
+        unitLb: "Pounds (lb)",
+        unitOz: "Ounces (oz)",
+        unitL: "Liters (L)",
+        unitMl: "Milliliters (mL)",
+        unitGal: "Gallons (gal)",
+        unitUnits: "Units",
+        unitBoxes: "Boxes",
+        unitCases: "Cases",
+        unitBags: "Bags",
+        unitBottles: "Bottles",
+        unitCans: "Cans",
+        unitJars: "Jars",
+        unitDozen: "Dozen",
+        
+        // Status
+        inStock: "In Stock",
+        lowStockStatus: "Low Stock",
+        outOfStockStatus: "Out of Stock",
+        
+        // Confirm
+        confirmDelete: "Confirm Delete",
+        confirmDeleteItem: "Are you sure you want to delete this item?",
+        confirmDeleteFamily: "Are you sure you want to delete \"{name}\" and all its items? This action cannot be undone.",
+        
+        // Toast messages
+        familyCreated: "Family created successfully",
+        familyUpdated: "Family updated successfully",
+        familyDeleted: "Family deleted successfully",
+        itemAdded: "Item added successfully",
+        itemUpdated: "Item updated successfully",
+        itemDeleted: "Item deleted successfully",
+        fillRequired: "Please fill in all required fields",
+        enterFamilyName: "Please enter a family name",
+        
+        // Misc
+        item: "item",
+        itemsCount: "items"
+    },
+    es: {
+        // Header
+        families: "Familias",
+        items: "Artículos",
+        lowStock: "Stock Bajo",
+        
+        // Welcome
+        welcomeTitle: "Bienvenido al Inventario del Restaurante",
+        welcomeText: "Selecciona una familia de la barra lateral o crea una nueva para comenzar a gestionar tu inventario.",
+        createFirstFamily: "Crear Tu Primera Familia",
+        
+        // Actions
+        addFamily: "Agregar Familia",
+        editFamily: "Editar Familia",
+        addItem: "Agregar Artículo",
+        editItem: "Editar Artículo",
+        saveFamily: "Guardar Familia",
+        saveItem: "Guardar Artículo",
+        cancel: "Cancelar",
+        delete: "Eliminar",
+        
+        // Table
+        itemName: "Nombre del Artículo",
+        quantity: "Cantidad",
+        unit: "Unidad",
+        minStock: "Stock Mínimo",
+        cost: "Costo",
+        status: "Estado",
+        actions: "Acciones",
+        
+        // Filters
+        all: "Todos",
+        outOfStock: "Sin Stock",
+        searchItems: "Buscar artículos...",
+        
+        // Empty state
+        noItems: "No hay artículos en esta familia todavía",
+        addFirstItem: "Agregar tu primer artículo",
+        
+        // Form labels
+        familyName: "Nombre de Familia",
+        familyNamePlaceholder: "ej., Verduras, Lácteos, Carnes",
+        selectIcon: "Seleccionar un Ícono",
+        itemNamePlaceholder: "ej., Tomates",
+        costPerUnit: "Costo por Unidad ($)",
+        supplierOptional: "Proveedor (Opcional)",
+        supplierPlaceholder: "ej., Granja Local",
+        notesOptional: "Notas (Opcional)",
+        notesPlaceholder: "Cualquier nota adicional...",
+        selectUnit: "Seleccionar unidad",
+        
+        // Units
+        unitKg: "Kilogramos (kg)",
+        unitG: "Gramos (g)",
+        unitLb: "Libras (lb)",
+        unitOz: "Onzas (oz)",
+        unitL: "Litros (L)",
+        unitMl: "Mililitros (mL)",
+        unitGal: "Galones (gal)",
+        unitUnits: "Unidades",
+        unitBoxes: "Cajas",
+        unitCases: "Estuches",
+        unitBags: "Bolsas",
+        unitBottles: "Botellas",
+        unitCans: "Latas",
+        unitJars: "Frascos",
+        unitDozen: "Docena",
+        
+        // Status
+        inStock: "En Stock",
+        lowStockStatus: "Stock Bajo",
+        outOfStockStatus: "Sin Stock",
+        
+        // Confirm
+        confirmDelete: "Confirmar Eliminación",
+        confirmDeleteItem: "¿Estás seguro de que deseas eliminar este artículo?",
+        confirmDeleteFamily: "¿Estás seguro de que deseas eliminar \"{name}\" y todos sus artículos? Esta acción no se puede deshacer.",
+        
+        // Toast messages
+        familyCreated: "Familia creada exitosamente",
+        familyUpdated: "Familia actualizada exitosamente",
+        familyDeleted: "Familia eliminada exitosamente",
+        itemAdded: "Artículo agregado exitosamente",
+        itemUpdated: "Artículo actualizado exitosamente",
+        itemDeleted: "Artículo eliminado exitosamente",
+        fillRequired: "Por favor complete todos los campos requeridos",
+        enterFamilyName: "Por favor ingrese un nombre de familia",
+        
+        // Misc
+        item: "artículo",
+        itemsCount: "artículos"
+    }
+};
+
+// ========================================
 // Data Store
 // ========================================
 const STORAGE_KEY = 'restaurant_inventory_data';
+const LANG_KEY = 'restaurant_inventory_lang';
 
 let state = {
     families: [],
@@ -14,7 +205,8 @@ let state = {
     editingFamilyId: null,
     editingItemId: null,
     currentFilter: 'all',
-    searchQuery: ''
+    searchQuery: '',
+    currentLang: 'en'
 };
 
 // ========================================
@@ -22,6 +214,49 @@ let state = {
 // ========================================
 function generateId() {
     return Date.now().toString(36) + Math.random().toString(36).substr(2);
+}
+
+function t(key, replacements = {}) {
+    let text = translations[state.currentLang][key] || translations['en'][key] || key;
+    Object.keys(replacements).forEach(k => {
+        text = text.replace(`{${k}}`, replacements[k]);
+    });
+    return text;
+}
+
+function applyTranslations() {
+    // Update all elements with data-i18n attribute
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+    });
+    
+    // Update placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        el.placeholder = t(key);
+    });
+    
+    // Update titles
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        el.title = t(key);
+    });
+    
+    // Update language buttons
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === state.currentLang);
+    });
+}
+
+function setLanguage(lang) {
+    state.currentLang = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    applyTranslations();
+    
+    // Re-render dynamic content
+    renderFamiliesList();
+    renderFamilyDetail();
 }
 
 function saveToStorage() {
@@ -38,6 +273,12 @@ function loadFromStorage() {
         const data = JSON.parse(saved);
         state.families = data.families || [];
         state.selectedFamilyId = data.selectedFamilyId || null;
+    }
+    
+    // Load language preference
+    const savedLang = localStorage.getItem(LANG_KEY);
+    if (savedLang && translations[savedLang]) {
+        state.currentLang = savedLang;
     }
 }
 
@@ -157,13 +398,14 @@ function renderFamiliesList() {
     elements.familiesList.innerHTML = state.families.map(family => {
         const isActive = family.id === state.selectedFamilyId;
         const itemCount = family.items.length;
+        const itemWord = itemCount !== 1 ? t('itemsCount') : t('item');
         
         return `
             <div class="family-item ${isActive ? 'active' : ''}" data-id="${family.id}">
                 <span class="emoji">${family.emoji}</span>
                 <div class="details">
                     <div class="name">${family.name}</div>
-                    <div class="count">${itemCount} item${itemCount !== 1 ? 's' : ''}</div>
+                    <div class="count">${itemCount} ${itemWord}</div>
                 </div>
             </div>
         `;
@@ -279,12 +521,12 @@ function renderItemsTable(family) {
 
 function getItemStatus(item) {
     if (item.quantity === 0) {
-        return { class: 'out-of-stock', label: 'Out of Stock' };
+        return { class: 'out-of-stock', label: t('outOfStockStatus') };
     }
     if (item.minStock && item.quantity <= item.minStock) {
-        return { class: 'low-stock', label: 'Low Stock' };
+        return { class: 'low-stock', label: t('lowStockStatus') };
     }
-    return { class: 'in-stock', label: 'In Stock' };
+    return { class: 'in-stock', label: t('inStock') };
 }
 
 // ========================================
@@ -308,7 +550,7 @@ function selectFamily(id) {
 
 function openAddFamilyModal() {
     state.editingFamilyId = null;
-    elements.familyModalTitle.textContent = 'Add Family';
+    elements.familyModalTitle.textContent = t('addFamily');
     elements.familyForm.reset();
     elements.selectedEmoji.value = '🥬';
     
@@ -325,7 +567,7 @@ function openEditFamilyModal() {
     if (!family) return;
     
     state.editingFamilyId = family.id;
-    elements.familyModalTitle.textContent = 'Edit Family';
+    elements.familyModalTitle.textContent = t('editFamily');
     elements.familyNameInput.value = family.name;
     elements.selectedEmoji.value = family.emoji;
     
@@ -344,7 +586,7 @@ function saveFamily(e) {
     const emoji = elements.selectedEmoji.value;
     
     if (!name) {
-        showToast('Please enter a family name', 'error');
+        showToast(t('enterFamilyName'), 'error');
         return;
     }
     
@@ -354,7 +596,7 @@ function saveFamily(e) {
         if (family) {
             family.name = name;
             family.emoji = emoji;
-            showToast('Family updated successfully');
+            showToast(t('familyUpdated'));
         }
     } else {
         // Create new family
@@ -367,7 +609,7 @@ function saveFamily(e) {
         };
         state.families.push(newFamily);
         state.selectedFamilyId = newFamily.id;
-        showToast('Family created successfully');
+        showToast(t('familyCreated'));
     }
     
     hideModal();
@@ -381,7 +623,7 @@ function confirmDeleteFamily() {
     const family = state.families.find(f => f.id === state.selectedFamilyId);
     if (!family) return;
     
-    elements.confirmMessage.textContent = `Are you sure you want to delete "${family.name}" and all its items? This action cannot be undone.`;
+    elements.confirmMessage.textContent = t('confirmDeleteFamily', { name: family.name });
     
     elements.confirmDeleteBtn.onclick = () => {
         deleteFamily(family.id);
@@ -402,7 +644,7 @@ function deleteFamily(id) {
     renderFamiliesList();
     renderFamilyDetail();
     updateStats();
-    showToast('Family deleted successfully');
+    showToast(t('familyDeleted'));
 }
 
 // ========================================
@@ -410,7 +652,7 @@ function deleteFamily(id) {
 // ========================================
 function openAddItemModal() {
     state.editingItemId = null;
-    elements.itemModalTitle.textContent = 'Add Item';
+    elements.itemModalTitle.textContent = t('addItem');
     elements.itemForm.reset();
     showModal('itemModal');
 }
@@ -423,7 +665,7 @@ function openEditItemModal(itemId) {
     if (!item) return;
     
     state.editingItemId = itemId;
-    elements.itemModalTitle.textContent = 'Edit Item';
+    elements.itemModalTitle.textContent = t('editItem');
     
     elements.itemNameInput.value = item.name;
     elements.itemQuantity.value = item.quantity;
@@ -453,7 +695,7 @@ function saveItem(e) {
     };
     
     if (!itemData.name || !itemData.unit) {
-        showToast('Please fill in all required fields', 'error');
+        showToast(t('fillRequired'), 'error');
         return;
     }
     
@@ -466,7 +708,7 @@ function saveItem(e) {
                 ...itemData,
                 updatedAt: new Date().toISOString()
             };
-            showToast('Item updated successfully');
+            showToast(t('itemUpdated'));
         }
     } else {
         // Create new item
@@ -475,7 +717,7 @@ function saveItem(e) {
             ...itemData,
             createdAt: new Date().toISOString()
         });
-        showToast('Item added successfully');
+        showToast(t('itemAdded'));
     }
     
     hideModal();
@@ -492,7 +734,7 @@ function confirmDeleteItem(itemId) {
     const item = family.items.find(i => i.id === itemId);
     if (!item) return;
     
-    elements.confirmMessage.textContent = `Are you sure you want to delete "${item.name}"?`;
+    elements.confirmMessage.textContent = t('confirmDeleteItem');
     
     elements.confirmDeleteBtn.onclick = () => {
         deleteItem(itemId);
@@ -512,7 +754,7 @@ function deleteItem(itemId) {
     renderFamiliesList();
     renderFamilyDetail();
     updateStats();
-    showToast('Item deleted successfully');
+    showToast(t('itemDeleted'));
 }
 
 // ========================================
@@ -547,6 +789,13 @@ function hideModal() {
 // Event Listeners
 // ========================================
 function initEventListeners() {
+    // Language toggle
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            setLanguage(btn.dataset.lang);
+        });
+    });
+    
     // Add Family buttons
     elements.addFamilyBtn.addEventListener('click', openAddFamilyModal);
     elements.welcomeAddFamily.addEventListener('click', openAddFamilyModal);
@@ -626,6 +875,7 @@ function initEventListeners() {
 function init() {
     loadFromStorage();
     initEventListeners();
+    applyTranslations();
     updateStats();
     renderFamiliesList();
     renderFamilyDetail();
